@@ -1,16 +1,15 @@
-# Jawad Siddique — Personal Website
+# Md Jawad Siddique — Personal Website
 
-A responsive static portfolio for software engineering, research, ventures, and travel.
+A responsive portfolio for software engineering, research, ventures, and travel. It now features the public Aabha storefront prototype and an interactive AgentGuard research demo.
 
 ## Publish
 
-This repository is configured to publish with GitHub Pages through GitHub Actions. Push changes to main or run the workflow manually. The site will be available at https://jawadcuet12.github.io after Pages is enabled in repository settings.
+This repository publishes with GitHub Pages through GitHub Actions. Changes pushed to the default branch trigger deployment. The site is available at https://jawadcuet12.github.io.
 
 ## Update the site
 
-- Edit index.html for copy, publications, skills, ventures, travel notes, and links.
-- Edit styles.css for visual design and responsive behavior.
-- Add optimized images to assets/ and reference them from index.html. Add brief alt text for each photo.
+- Edit `index.html` for copy, publications, projects, ventures, travel, and links.
+- Edit `styles.css` and `script.js` for the visual design and interactions.
+- Add optimized images to `assets/` and reference them from `index.html` with alt text.
 - A phone-free CV PDF is included; the original CV (with phone number) is intentionally ignored by Git.
-
-No build command or dependencies are required.
+- The Aabha preview uses sample products and reviews; checkout does not process real payments or shared orders.
