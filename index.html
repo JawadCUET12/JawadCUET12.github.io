@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Md Jawad Siddique</title>
-<meta name="claude:search" content="Personal website of a backend engineer and AI systems researcher. Visitors read about his work experience, publications on drones, edge vision and LLM-agent security, projects, education and how to get in touch. Ultramarine survey-map look with a drone flight path and lime detection boxes; a portfolio, résumé site and academic homepage.">
+<meta name="claude:search" content="Personal website of a backend engineer and AI systems researcher. Visitors read about his work experience, publications on drones, edge vision and LLM-agent security, projects, education and how to get in touch. Light beige look with a looping video of a deer detector at night; a portfolio, résumé site and academic homepage.">
 <meta name="description" content="Md Jawad Siddique: backend engineer building reliable AI systems. Python, FastAPI and AWS in production; research on drones, edge vision-language models and LLM-agent security.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,68 +40,11 @@
         <a class="btn ghost" href="#work">See the work</a>
       </div>
     </div>
-    <figure class="map" aria-label="Illustration: a drone surveys farmland and a road from above, tagging deer and a car with detection boxes">
-      <svg id="survey" viewBox="0 0 600 540" role="img" aria-hidden="true">
-        <defs>
-          <pattern id="rows" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
-            <path d="M0 5h10" stroke="#fff" stroke-opacity=".10" stroke-width="2"/>
-          </pattern>
-        </defs>
-        <g class="fields">
-          <path d="M0 0H250L210 170L0 210Z" fill="#fff" fill-opacity=".07"/>
-          <path d="M250 0H600V120L380 190L210 170Z" fill="url(#rows)"/>
-          <path d="M0 210L210 170L240 340L0 380Z" fill="url(#rows)"/>
-          <path d="M210 170L380 190L420 330L240 340Z" fill="#fff" fill-opacity=".12"/>
-          <path d="M380 190L600 120V320L420 330Z" fill="#fff" fill-opacity=".05"/>
-          <path d="M0 380L240 340L270 540H0Z" fill="#fff" fill-opacity=".10"/>
-          <path d="M240 340L420 330L600 320V540H270Z" fill="url(#rows)"/>
-        </g>
-        <g class="contours" fill="none" stroke="#fff" stroke-opacity=".22">
-          <path d="M440 400c40-30 110-20 130 20s-30 80-90 70-70-60-40-90z"/>
-          <path d="M455 410c30-18 80-12 95 15s-20 55-62 48-52-42-33-63z"/>
-          <path d="M472 420c18-10 48-6 58 10s-12 32-38 28-32-26-20-38z"/>
-          <path d="M60 60c50-20 120 0 120 40s-70 60-120 40-50-60 0-80z"/>
-          <path d="M80 75c30-10 75 0 75 25s-45 38-75 25-30-40 0-50z"/>
-        </g>
-        <path class="road" d="M-10 470C120 430 180 300 300 260S520 210 610 60" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="16"/>
-        <path d="M-10 470C120 430 180 300 300 260S520 210 610 60" fill="none" stroke="#2433c9" stroke-width="1.5" stroke-dasharray="10 10"/>
-        <g class="trees" fill="#fff" fill-opacity=".28">
-          <circle cx="330" cy="120" r="14"/><circle cx="352" cy="108" r="10"/><circle cx="318" cy="140" r="9"/>
-          <circle cx="120" cy="290" r="12"/><circle cx="138" cy="305" r="9"/>
-          <circle cx="520" cy="250" r="13"/><circle cx="540" cy="268" r="9"/>
-        </g>
-        <path id="flight" d="M40 40H560V100H40V160H560V220" fill="none" stroke="#d4f25c" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>
-        <g class="det">
-          <g transform="translate(150 215)">
-            <ellipse cx="0" cy="0" rx="16" ry="7" fill="#fff"/><path d="M12-3l9-12 3 2-7 13z" fill="#fff"/>
-            <rect x="-24" y="-24" width="52" height="36" fill="none" stroke="#d4f25c" stroke-width="2"/>
-            <rect x="-24" y="-42" width="72" height="18" fill="#d4f25c"/><text x="-19" y="-29">deer 0.97</text>
-          </g>
-          <g transform="translate(200 250)">
-            <ellipse cx="0" cy="0" rx="13" ry="6" fill="#fff"/><path d="M-10-2l-8-10-3 2 6 11z" fill="#fff"/>
-            <rect x="-26" y="-18" width="42" height="28" fill="none" stroke="#d4f25c" stroke-width="2"/>
-          </g>
-          <g transform="translate(262 278) rotate(-22)">
-            <rect x="-17" y="-8" width="34" height="16" rx="5" fill="#d4f25c"/><rect x="-6" y="-6" width="12" height="12" rx="2" fill="#2433c9" fill-opacity=".5"/>
-          </g>
-          <g transform="translate(236 252)">
-            <rect x="0" y="0" width="52" height="42" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/>
-            <rect x="0" y="44" width="62" height="18" fill="#fff"/><text x="5" y="57" class="dark">car 0.91</text>
-          </g>
-        </g>
-        <g id="drone" transform="translate(40 40)">
-          <circle r="34" fill="#d4f25c" fill-opacity=".12"/>
-          <path d="M-14-14L14 14M14-14L-14 14" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-          <g fill="none" stroke="#fff" stroke-width="2"><circle cx="-14" cy="-14" r="8"/><circle cx="14" cy="-14" r="8"/><circle cx="-14" cy="14" r="8"/><circle cx="14" cy="14" r="8"/></g>
-          <rect x="-6" y="-6" width="12" height="12" rx="3" fill="#d4f25c"/>
-        </g>
-        <g class="hud" transform="translate(372 452)">
-          <rect width="208" height="68" rx="10" fill="#0d1366" fill-opacity=".72"/>
-          <text x="16" y="28">Altitude 60 m · 30 fps</text>
-          <text x="16" y="50">Inference 7 ms · mAP 99.3%</text>
-        </g>
-      </svg>
-      <figcaption>Drawn after Jawad's deer-detection research: YOLOv5 at 30 fps, 99.3% mAP@0.5.</figcaption>
+    <figure class="clip">
+      <video id="deer" autoplay muted loop playsinline preload="metadata" poster="assets/deer-detection-poster.jpg" aria-label="Night-time roadside footage: a detector draws boxes labelled deer, with confidence around 0.9, as deer cross near a road">
+        <source src="assets/deer-detection.mp4" type="video/mp4">
+      </video>
+      <figcaption><span>My YOLOv5 deer detector running on night-time roadside footage.</span> <button type="button" id="playpause" aria-pressed="false">Pause</button></figcaption>
     </figure>
   </div>
 </section>
