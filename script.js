@@ -122,19 +122,10 @@
   $('certs').innerHTML = certs.map(c => `<li>${c}</li>`).join('');
   $('year').textContent = new Date().getFullYear();
 
-  // ---- Drone flies the survey path ----
-  const path = $('flight'), drone = $('drone');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (path && drone && !still) {
-    const len = path.getTotalLength(), dur = 16000;
-    let t0 = null;
-    const step = ts => {
-      t0 ??= ts;
-      const k = ((ts - t0) % dur) / dur;
-      const p = path.getPointAtLength(len * k);
-      drone.setAttribute('transform', `translate(${p.x} ${p.y})`);
-      requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
+  // ---- Hero video: pause control, and stay still for reduced motion ----
+  const vid = $('deer'), btn = $('playpause');
+  const sync = () => { btn.textContent = vid.paused ? 'Play' : 'Pause'; btn.setAttribute('aria-pressed', vid.paused); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vid.removeAttribute('autoplay'); vid.pause(); }
+  btn.addEventListener('click', () => { vid.paused ? vid.play().catch(() => {}) : vid.pause(); });
+  vid.addEventListener('play', sync); vid.addEventListener('pause', sync); sync();
 }
