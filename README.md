@@ -8,7 +8,8 @@ This repository is configured to publish with GitHub Pages through GitHub Action
 
 ## Update the site
 
-- Edit index.html for copy, publications, skills, ventures, travel notes, and links.
+- Edit the arrays at the top of script.js for headline figures, jobs, publications, projects, education, skills and certifications.
+- Edit index.html for the hero, AgentGuard feature, About and contact copy.
 - Edit styles.css for visual design and responsive behavior.
 - Add optimized images to assets/ and reference them from index.html. Add brief alt text for each photo.
 - A phone-free CV PDF is included; the original CV (with phone number) is intentionally ignored by Git.
