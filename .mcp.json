@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "astryx": { "command": "npx", "args": ["@astryxdesign/cli", "mcp"] }
+  }
+}

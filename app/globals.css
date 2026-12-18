@@ -1,164 +1,65 @@
-:root{
-  color-scheme:light dark;
-  --bg:light-dark(#f7f1e6,#1a1612);
-  --sand:light-dark(#ece1cd,#25201a);
-  --card:light-dark(#fffaf1,#211c16);
-  --ink:light-dark(#241d16,#f1e9dc);
-  --mute:light-dark(#6b5f50,#b8ab98);
-  --line:light-dark(#ddd0b9,#3a3228);
-  --red:light-dark(#d0302b,#ff6b61);
-  --link:light-dark(#9c2a22,#ff8f86);
-  --blue:var(--ink);
+/* Hallmark · reviewed against v2.0.0 · theme: none, the site's own palette (theme/sand.ts) · built on Astryx */
+/* waive 58: the job history and publications are a résumé, kept in full */
+/* waive 80, 82: the line figures are Hairline's, chosen by the site owner */
+/* Page layout only. Colours, type and component looks come from theme/sand.ts. */
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--color-background-body);color:var(--color-text-primary);overflow-x:clip}
+.wrap{width:100%;max-width:1240px;margin-inline:auto}
+.band{padding:clamp(56px,8vw,104px) clamp(16px,4vw,40px)}
+.slim{padding-block:40px}
+.sand{background:var(--color-background-muted)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px);align-items:center}
+.split.top{align-items:start}
+.measure{max-width:60ch}
+.title{font-size:clamp(32px,4vw,46px);line-height:1.08;max-width:22ch;text-wrap:balance;overflow-wrap:break-word}
+h1.title{font-size:clamp(38px,5.2vw,60px)}
+.subtitle{font-size:clamp(22px,2.4vw,30px);line-height:1.2}
+.number{font:700 clamp(32px,3.4vw,44px)/1 var(--font-family-heading)}
+.mail{font:700 clamp(17px,2.2vw,26px)/1.3 var(--font-family-heading);overflow-wrap:anywhere}
+.astryx-button:active{transform:translateY(1px)}
+.foot{margin-top:auto}
+.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip:focus{width:auto;height:auto;clip-path:none;left:12px;top:12px;z-index:20;background:var(--color-text-primary);color:var(--color-background-body);padding:8px 12px}
+
+.nav{position:sticky;top:0;z-index:10;background:var(--color-background-body);border-bottom:1px solid var(--color-border);padding-inline:clamp(0px,3vw,24px)}
+.mark{display:block;width:18px;height:18px;border:2px solid var(--color-accent);padding:2px;background:var(--color-accent) content-box}
+
+.clip,.photo{margin:0}
+.clip video,.photo img{display:block;width:100%;height:auto;object-fit:cover;border-radius:20px}
+.clip video{aspect-ratio:1}
+.photo img{aspect-ratio:4/3}
+.clip figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px}
+figcaption{padding-top:12px}
+.pause{flex:none;min-width:88px}
+
+.jobs,.points,.year ul{list-style:none;margin:0;padding:0}
+.job{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-block:40px;border-top:1px solid var(--color-border)}
+.points{display:grid;gap:12px}
+.points li{position:relative;padding-left:20px}
+.points li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border:2px solid var(--color-accent)}
+.year{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;padding-block:24px;border-top:1px solid var(--color-border)}
+
+/* Hairline figures: plates match the surface behind them */
+.figure{
+  --hairline-plate:var(--color-background-body);
+  --hairline-hi:var(--color-accent);
+  --hairline-edge:var(--color-text-primary);
+  --hairline-mid:var(--color-text-secondary);
+  --hairline-lo:var(--color-border-emphasized);
+  --hairline-stroke:1.1;
 }
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.08;margin:0 0 .5em;letter-spacing:-.01em}
-h1{font-size:clamp(36px,5.2vw,60px)}
-h2{font-size:clamp(28px,3.6vw,44px);max-width:22ch}
-h3{font-size:19px;line-height:1.25}
-p{margin:0 0 1em}
-a{color:var(--link);text-underline-offset:3px}
-a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-img{max-width:100%;height:auto;display:block}
-ul,ol{margin:0;padding:0;list-style:none}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-.scroll{overflow-x:auto;scrollbar-width:none}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:20;background:var(--ink);color:var(--bg);padding:8px 12px}
-.intro{font-size:18px;color:var(--mute);max-width:62ch;margin-bottom:40px}
+.on-card{--hairline-plate:var(--color-background-card)}
+.on-sand{--hairline-plate:var(--color-background-muted)}
 
-/* nav */
-.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.navrow{display:flex;align-items:center;gap:20px;height:64px}
-.brand{color:var(--ink);text-decoration:none;font:700 18px "Space Grotesk",sans-serif;display:flex;align-items:center;gap:10px;flex:none}
-.mark{width:18px;height:18px;border:2px solid var(--red);position:relative}
-.mark::after{content:"";position:absolute;inset:4px;background:var(--red)}
-.links{display:flex;gap:4px;margin-left:auto}
-.links a{color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:8px;flex:none;font-weight:500}
-.links a:hover{background:var(--sand);color:var(--ink)}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent}
-.btn.small{min-height:40px;background:var(--ink);color:var(--bg);flex:none}
-.btn.lime{background:var(--ink);color:var(--bg)}
-.btn.ghost{border-color:var(--ink);color:var(--ink)}
-.btn:hover{filter:brightness(1.08)}
-
-/* hero */
-.hero{padding:clamp(40px,6vw,80px) 0 clamp(40px,5vw,64px)}
-.herogrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.kicker{color:var(--mute);font-weight:500}
-.lede{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:46ch}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
-.clip{margin:0}
-.clip video{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:20px;background:#2b2b2b;box-shadow:0 24px 60px -28px rgba(60,40,20,.55)}
-.clip figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);padding-top:12px}
-.clip button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;flex:none}
-
-/* figures */
-.figures{background:var(--sand);padding:36px 0 20px}
-.figgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
-.fig b{display:block;font:700 clamp(30px,3.4vw,44px)/1 "Space Grotesk",sans-serif;color:var(--ink)}
-.fig span{display:block;margin-top:8px;color:var(--mute);font-size:14px;max-width:18ch}
-.note{font-size:13px;color:var(--mute);margin-top:20px}
-
-section.work,section.research,section.projects,section.school,section.about{padding:clamp(56px,8vw,104px) 0}
-
-/* work */
-.axis{display:grid;grid-template-columns:repeat(7,1fr);font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:6px}
-.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 40px;padding:28px 0;border-bottom:1px solid var(--line)}
-.span{grid-column:1/-1;height:8px;background:var(--sand);border-radius:4px;position:relative;margin-bottom:12px}
-.span i{position:absolute;top:0;bottom:0;background:var(--blue);border-radius:4px}
-.jobhead p{color:var(--mute);margin:0}
-.job ul li{position:relative;padding-left:18px;margin-bottom:8px}
-.job ul li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border:2px solid var(--red)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;grid-column:2;margin:6px 0 0}
-.chips span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--sand);color:var(--mute)}
-
-/* research */
-.research{background:var(--sand)}
-.feature{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,4vw,48px);margin-bottom:56px}
-.feature h3{font-size:clamp(22px,2.4vw,30px)}
-.feature a{color:var(--link)}
-.tag{display:inline-block;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px}
-.actions{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;font-weight:600}
-.bars{align-self:center}
-.barlabel{font-weight:600}
-.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4em;align-items:center;gap:12px;margin-bottom:14px}
-.bar div{height:28px;background:var(--sand);border-radius:6px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--red)}
-.bar.good i{background:var(--ink)}
-.bar b{font:700 22px "Space Grotesk",sans-serif;text-align:right}
-.bar b{color:var(--red)}.bar.good b{color:var(--ink)}
-.barnote{color:var(--mute);margin-top:8px}
-.year{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;padding:20px 0;border-top:1px solid var(--line)}
-.year h3{font-size:28px;color:var(--blue)}
-.year li{margin-bottom:18px}
-.pt{font-weight:600;font-size:17px;margin:0}
-.pv{color:var(--mute);margin:0}
-.pd{margin:2px 0 0;font-size:15px}
-.more{margin-top:24px;font-weight:600}
-
-/* projects */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
-.card h3{margin-bottom:2px}
-.cs{color:var(--mute);font-size:14px}
-.card .actions{margin-top:auto}
-section.projects.compact{padding:clamp(40px,5vw,64px) 0}
-.compact h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:20px}
-.compact .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
-.compact .card{padding:16px 18px;border-radius:12px;font-size:14px;line-height:1.5}
-.compact .card h3{font-size:16px}
-.compact .card p{margin-bottom:.6em}
-.compact .cs{font-size:13px}
-.compact .actions{gap:4px 14px;font-size:14px}
-
-/* school */
-.school{background:var(--sand)}
-.schoolgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
-.school h2{font-size:clamp(26px,3vw,36px)}
-.school h3{margin-top:32px}
-.edu li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:16px 0;border-top:1px solid var(--line)}
-.edu b{font-size:17px}.edu span{grid-column:1;color:var(--mute)}.edu time{grid-row:1;grid-column:2;color:var(--mute);font-size:14px}
-.skills{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px 16px;margin:0}
-.skills dt{font-weight:600}.skills dd{margin:0;color:var(--mute)}
-.certs li{padding:6px 0;border-top:1px solid var(--line);color:var(--mute)}
-
-/* about */
-.aboutgrid{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
-.portrait{border-radius:50%;border:6px solid var(--sand);aspect-ratio:1;object-fit:cover}
-.about p{max-width:60ch}
-.travel{margin:0}.travel img{border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%}
-.travel figcaption{font-size:14px;color:var(--mute);margin-top:8px}
-
-/* contact */
-.contact{background:var(--sand);padding:clamp(56px,8vw,96px) 0 32px}
-.contact h2{max-width:20ch}
-.mail{font:700 clamp(20px,3vw,32px) "Space Grotesk",sans-serif;overflow-wrap:anywhere}
-.mail a{color:var(--link)}
-.social{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 56px}
-.social a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600}
-.social a:hover{background:var(--ink);color:var(--bg)}
-.fine{font-size:13px;color:var(--mute);margin:0}
-
-@media (max-width:900px){
+@media (max-width:760px){
   .nav{position:static}
-  .herogrid,.feature,.schoolgrid{grid-template-columns:minmax(0,1fr)}
-  .figgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .job{grid-template-columns:minmax(0,1fr)}
-  .chips{grid-column:1}
-  .aboutgrid{grid-template-columns:minmax(0,160px) minmax(0,1fr)}
-  .travel{grid-column:1/-1}
-}
-@media (max-width:600px){
-  .navrow{flex-wrap:wrap;height:auto;padding-block:10px;gap:8px}
-  .links{order:3;width:100%;margin:0}
-  .btn.small{margin-left:auto}
-  .year{grid-template-columns:minmax(0,1fr);gap:4px}
-  .aboutgrid{grid-template-columns:minmax(0,1fr)}
-  .portrait{width:140px}
-  .axis span:nth-child(even){visibility:hidden}
-  .bar{grid-template-columns:minmax(0,1fr) 4em}.bar span{grid-column:1/-1}.bar div{grid-row:2}
+  /* One row for the name and résumé, one for the links */
+  .nav nav>div:first-child{display:contents}
+  .nav nav>div:first-child>div:first-child{flex:1}
+  .nav nav>div:first-child>div:last-child{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .nav nav a[href^="#"]{flex:none;padding-inline:8px}
+  .split,.job{grid-template-columns:minmax(0,1fr)}
+  .job .figure{max-width:260px}
+  .year{grid-template-columns:minmax(0,1fr);gap:8px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
