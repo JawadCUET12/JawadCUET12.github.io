@@ -1,17 +1,25 @@
 # Jawad Siddique — Personal Website
 
-A responsive static portfolio for software engineering, research, ventures, and travel.
+Source for https://jawadcuet12.github.io. Built with Next.js (React, Node.js) as a fully static export, deployed to GitHub Pages.
 
-## Publish
+## Run locally
 
-This repository is configured to publish with GitHub Pages through GitHub Actions. Push changes to main or run the workflow manually. The site will be available at https://jawadcuet12.github.io after Pages is enabled in repository settings.
+Needs Node.js 20.9 or newer.
+
+```bash
+npm install
+npm run dev      # http://localhost:3000 with live reload
+npm run build    # writes the static site to ./out
+```
 
 ## Update the site
 
-- Edit the arrays at the top of script.js for headline figures, jobs, publications, projects, education, skills and certifications.
-- Edit index.html for the hero, AgentGuard feature, About and contact copy.
-- Edit styles.css for visual design and responsive behavior.
-- Add optimized images to assets/ and reference them from index.html. Add brief alt text for each photo.
-- A phone-free CV PDF is included; the original CV (with phone number) is intentionally ignored by Git.
+- `lib/content.js` holds the headline figures, jobs, publications, projects, education, skills and certifications.
+- `app/page.js` holds the page layout and the hero, AgentGuard, About and contact copy.
+- `components/HeroVideo.js` is the deer-detection video and its pause button.
+- `app/globals.css` holds the styles.
+- Images, the video and the résumé PDF live in `public/assets/`. A phone-free CV is included; the original CV (with phone number) is intentionally ignored by Git.
 
-No build command or dependencies are required.
+## Publish
+
+Push to `main`. The GitHub Actions workflow in `.github/workflows/pages.yml` installs dependencies, runs `npm run build` and deploys `./out` to Pages.
