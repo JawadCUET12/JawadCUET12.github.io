@@ -1,4 +1,8 @@
+import '@astryxdesign/core/reset.css';
+import '@astryxdesign/core/astryx.css';
+import '@/theme/sand.css';
 import './globals.css';
+import SiteTheme from '@/components/SiteTheme';
 
 export const metadata = {
   title: 'Md Jawad Siddique',
@@ -19,7 +23,7 @@ export default function RootLayout({ children }) {
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
         />
       </head>
-      <body>{children}</body>
+      <body><SiteTheme>{children}</SiteTheme></body>
     </html>
   );
 }

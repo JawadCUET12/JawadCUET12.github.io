@@ -2,3 +2,6 @@ public/assets/Jawad_Siddique_CV_Software_Engineer.pdf
 node_modules/
 .next/
 out/
+
+.claude/
+.hallmark/

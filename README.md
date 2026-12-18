@@ -17,7 +17,10 @@ npm run build    # writes the static site to ./out
 - `lib/content.js` holds the headline figures, jobs, publications, projects, education, skills and certifications.
 - `app/page.js` holds the page layout and the hero, AgentGuard, About and contact copy.
 - `components/HeroVideo.js` is the deer-detection video and its pause button.
-- `app/globals.css` holds the styles.
+- `theme/sand.ts` holds the colours, fonts and component looks. Run `npm run theme` after editing it.
+- `app/globals.css` holds page layout only.
+- The page is built from [Astryx](https://github.com/meta/astryx) components. The line figures are [Hairline](https://hairline.lucasmarkes.com); each job and project names its figure in `lib/content.js`.
+- `.mcp.json` connects Claude Code to the Astryx MCP server.
 - Images, the video and the résumé PDF live in `public/assets/`. A phone-free CV is included; the original CV (with phone number) is intentionally ignored by Git.
 
 ## Publish

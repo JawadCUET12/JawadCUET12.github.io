@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { Button } from '@astryxdesign/core/Button';
+import { Text } from '@astryxdesign/core/Text';
 
 // Muted looping clip of the deer detector, with a pause control.
 // Stays paused for visitors who prefer reduced motion.
@@ -37,10 +39,8 @@ export default function HeroVideo() {
         <source src="/assets/deer-detection.mp4" type="video/mp4" />
       </video>
       <figcaption>
-        <span>My YOLOv5 deer detector running on night-time roadside footage.</span>{' '}
-        <button type="button" onClick={toggle} aria-pressed={paused}>
-          {paused ? 'Play' : 'Pause'}
-        </button>
+        <Text color="secondary">My YOLOv5 deer detector running on night-time roadside footage.</Text>
+        <Button className="pause" label={paused ? 'Play' : 'Pause'} onClick={toggle} />
       </figcaption>
     </figure>
   );
