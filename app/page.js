@@ -136,7 +136,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="projects" id="projects">
+        <section className="projects compact" id="projects">
           <div className="wrap">
             <h2>Things built on the side.</h2>
             <div className="cards">
