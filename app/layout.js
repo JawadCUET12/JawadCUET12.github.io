@@ -23,7 +23,15 @@ export default function RootLayout({ children }) {
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
         />
       </head>
-      <body><SiteTheme>{children}</SiteTheme></body>
+      <body>
+        <SiteTheme>{children}</SiteTheme>
+        {/* GoatCounter: free, cookie-free visitor counts. Dashboard: https://jawadcuet12.goatcounter.com */}
+        <script
+          data-goatcounter="https://jawadcuet12.goatcounter.com/count"
+          async
+          src="https://gc.zgo.at/count.js"
+        />
+      </body>
     </html>
   );
 }
